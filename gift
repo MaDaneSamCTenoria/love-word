@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Heart</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+}
+
+/* Canvas full screen */
+canvas {
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="heart"></canvas>
+
+<script>
+const canvas = document.getElementById("heart");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let t = 0;
+
+function drawHeart() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < 200; i++) {
+        let angle = i * 0.1 + t;
+
+        // Heart formula
+        let x = 16 * Math.pow(Math.sin(angle), 3);
+        let y = -(13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle));
+
+        let scale = 15;
+
+        let posX = canvas.width / 2 + x * scale;
+        let posY = canvas.height / 2 + y * scale;
+
+        ctx.fillStyle = "#ff80ab";
+        ctx.font = "14px Arial";
+
+        ctx.fillText("I love you", posX, posY);
+    }
+
+    t += 0.002; // speed ng rotation
+    requestAnimationFrame(drawHeart);
+}
+
+drawHeart();
+</script>
+
+</body>
+</html>
